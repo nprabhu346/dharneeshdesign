@@ -3,8 +3,8 @@
 /* ===== EDIT YOUR DETAILS HERE ===== */
 const CONFIG = {
   whatsapp: '917373317718',   // country code + number, digits only, e.g. 91XXXXXXXXXX
-  email: '',
-  location: ''
+  email: 'dharneeshroyaldigitalinvitatio@gmail.com',
+  location: 'Siruvalur, Gobichettipalayam.'
 };
 
 const $ = (s, root = document) => root.querySelector(s);
