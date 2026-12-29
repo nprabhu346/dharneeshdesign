@@ -254,6 +254,55 @@
   pointer-events: none;
   border: 1px solid rgba(230, 198, 117, 0.6);
 }
+
+
+
+.work--website .work__btn {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+
+.work--website .work__mat {
+  position: relative;
+  display: block;
+}
+
+.work__link-badge {
+  position: absolute;
+  bottom: 0.75rem;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  background: rgba(92, 19, 32, 0.92);
+  color: #e6c675;
+  border: 1px solid rgba(230, 198, 117, 0.65);
+  font-family: "Jost", sans-serif;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+.work--website:hover .work__link-badge {
+  background: #c9a24b;
+  color: #3a0b14;
+}
+
+#placeText a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: #c9a24b;
+  text-underline-offset: 4px;
+  transition: color 0.2s ease;
+}
+
+#placeText a:hover {
+  color: #5c1320;
+}
   </style>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -430,6 +479,14 @@ Creating Memories, One Invitation at a Time.</blockquote>
     </span>
   </div>
 </li>
+<li class="work work--website reveal" data-category="digital">
+  <a class="work__btn" href="https://penguin-m16qzg.my.canva.site/jebisha-reagan-royal-wedding-website?fbclid=PAT01DUAWgumVleHRuA2FlbQIxMABwZG9mAnNydGMGYXBwX2lkDzU2NzA2NzM0MzM1MjQyNwABpyl4AnlxJ0fMw2GJqx5RikmIoxEcUWAkrmGR80BGMkL2fEdwWsGmUACag0wA_aem_krni4ehCYNdbMNzfkydlhQ" target="_blank" rel="noopener" aria-label="Open live wedding invitation website">
+    <span class="work__mat">
+      <img src="assets/img1.jpg" alt="Interactive wedding invitation website preview" width="600" height="800" loading="lazy" decoding="async">
+      <span class="work__link-badge">Visit Website &#8599;</span>
+    </span>
+  </a>
+</li>
 
           
           
@@ -595,7 +652,14 @@ Your names, photos and story shape every design.
           <div><dt>WhatsApp</dt><dd id="phoneText">Number to be added</dd></div>
           <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/dharneesh_royal_invitation/" target="_blank" rel="noopener">@dharneesh_royal_invitation</a></dd></div>
           <div><dt>Email</dt><dd id="emailText">dharneeshroyaldigitalinvitatio@gmail.com</dd></div>
-          <div><dt>Location</dt><dd id="placeText">Siruvalur, Gobichettipalayam.</dd></div>
+           <div>
+  <dt>Location</dt>
+  <dd id="placeText">
+    <a href="https://www.google.com/maps/search/?api=1&query=Siruvalur,+Gobichettipalayam,+Tamil+Nadu" target="_blank" rel="noopener">
+      Siruvalur, Gobichettipalayam &#128205; (View on Map)
+    </a>
+  </dd>
+</div>
         </dl>
       </div>
     </section>
