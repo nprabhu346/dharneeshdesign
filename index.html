@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <style>
+    .pricing {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.price-card {
+  position: relative;
+  background: #fff;
+  border: 1px solid rgba(92, 19, 32, 0.14);
+  border-radius: 12px;
+  padding: 2.2rem 1.75rem;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+}
+
+.price-card--royal {
+  background: #5c1320;
+  color: #fff;
+  border-color: #c9a24b;
+}
+
+.price-card__badge {
+  display: inline-block;
+  margin: 0 0 0.75rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  background: #c9a24b;
+  color: #3a0b14;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.price-card h3 {
+  margin: 0 0 0.5rem;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1.65rem;
+}
+
+.price-card__amount {
+  margin: 0.25rem 0 0.75rem;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 2.6rem;
+  font-weight: 600;
+  color: #5c1320;
+  line-height: 1.1;
+}
+
+.price-card--royal .price-card__amount {
+  color: #e6c675;
+}
+
+.price-card__amount span {
+  font-size: 1rem;
+  font-family: "Jost", sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+}
+
+.price-card__note {
+  margin: 0 0 0.35rem;
+  font-weight: 500;
+}
+
+.price-card__after {
+  margin: 0 0 1.5rem;
+  opacity: 0.85;
+  font-size: 0.95rem;
+}
+
+.price-card--royal .price-card__note {
+  margin-bottom: 1.5rem;
+  opacity: 0.9;
+}
+
+
+.services {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2.5rem;
+}
+
+.service-card {
+  position: relative;
+  padding: 2rem 1.75rem;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(201, 162, 75, 0.28);
+  text-align: center;
+  transition: transform 0.3s ease, border-color 0.3s ease, background 0.3s ease;
+}
+
+.service-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(230, 198, 117, 0.75);
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.service-card--featured {
+  background: linear-gradient(160deg, rgba(201, 162, 75, 0.16), rgba(255, 255, 255, 0.04));
+  border-color: rgba(230, 198, 117, 0.65);
+}
+
+.service-card__tag {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  background: #c9a24b;
+  color: #3a0b14;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.service-card__icon {
+  display: inline-grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  margin-bottom: 1.15rem;
+  border-radius: 50%;
+  border: 1px solid rgba(230, 198, 117, 0.45);
+  color: #e6c675;
+  background: rgba(201, 162, 75, 0.08);
+}
+
+.service-card__icon svg {
+  width: 30px;
+  height: 30px;
+}
+
+.service-card h3 {
+  margin: 0 0 0.55rem;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #f8ecd1;
+  letter-spacing: 0.02em;
+}
+
+.service-card p {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.55;
+  color: rgba(255, 248, 238, 0.8);
+}
+
+.services__note {
+  margin: 2.25rem 0 0;
+  text-align: center;
+  font-family: "Cormorant Garamond", serif;
+  font-style: italic;
+  font-size: 1.2rem;
+  color: #e6c675;
+} 
+
+.section--champagne {
+  background: linear-gradient(180deg, #f7f1e6 0%, #efe4d2 100%);
+  color: #3a0b14;
+}
+
+.section--champagne .eyebrow {
+  color: #8f6a24;
+}
+
+.section--champagne .section__head h2 {
+  color: #5c1320;
+}
+
+.section--champagne .section__head p {
+  color: rgba(58, 11, 20, 0.78);
+}
+
+.section--champagne .divider span {
+  background: #b88b35;
+}
+
+.section--champagne .service-card {
+  background: rgba(255, 255, 255, 0.78);
+  border-color: rgba(184, 139, 53, 0.35);
+  box-shadow: 0 10px 28px rgba(92, 19, 32, 0.06);
+}
+
+.section--champagne .service-card:hover {
+  transform: translateY(-6px);
+  border-color: #5c1320;
+  background: #ffffff;
+}
+
+.section--champagne .service-card--featured {
+  background: linear-gradient(160deg, #fffdf8 0%, #f6ead4 100%);
+  border-color: #b88b35;
+}
+
+.section--champagne .service-card__tag {
+  background: #5c1320;
+  color: #f4d88c;
+}
+
+.section--champagne .service-card__icon {
+  background: rgba(92, 19, 32, 0.06);
+  border-color: rgba(184, 139, 53, 0.55);
+  color: #5c1320;
+}
+
+.section--champagne .service-card h3 {
+  color: #5c1320;
+}
+
+.section--champagne .service-card p {
+  color: rgba(58, 11, 20, 0.82);
+}
+
+.section--champagne .services__note {
+  color: #6d1928;
+}
+  </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dharneesh Royal Invitation | Personalized Wedding Invitations</title>
+  <meta name="description" content="Elegant, personalized wedding invitations: traditional, royal, modern, floral and digital designs. Order on WhatsApp.">
+  <meta name="theme-color" content="#5c1320">
+  <meta property="og:title" content="Dharneesh Royal Invitation">
+  <meta property="og:description" content="Elegant, Personalized Wedding Invitations Crafted With Love">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="nav" id="nav">
+    <div class="wrap nav__in">
+      <a class="brand" href="#home"><!-- LOGO: replace assets/logo.svg --><img src="assets/logo.svg" alt="" width="48" height="48"><span><b>Dharneesh</b><small>Royal Invitation</small></span></a>
+      <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><i></i><i></i><i></i></button>
+      <nav class="menu" id="menu" aria-label="Main"><a href="#about">About</a><a href="#portfolio">Portfolio</a><a href="#order">How to Order</a><a href="#why">Why Us</a><a href="#contact">Contact</a><a class="btn btn--gold" href="#contact" data-wa="Hello! I would like to order a wedding invitation.">Order Now</a></nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="home">
+      <div class="wrap hero__grid">
+        <div class="hero__text">
+          <p class="eyebrow rise">Dharneesh Royal Invitation</p>
+          <h1 class="rise">Your Beautiful Wedding Story Begins With an <em>Invitation</em></h1>
+          <p class="lead rise">Elegant, Personalized Wedding Invitations Crafted With Love</p>
+          <div class="actions rise"><a class="btn btn--maroon" href="#portfolio">Explore Our Designs</a><a class="btn btn--line" href="#contact" data-wa="Hello! I would like to order a wedding invitation.">Order Your Invitation</a></div>
+        </div>
+        <div class="hero__art" aria-hidden="true">
+          <img class="hero__card hero__card--l" src="assets/floral-1.svg" alt="" width="600" height="800">
+          <img class="hero__card hero__card--r" src="assets/traditional-1.svg" alt="" width="600" height="800">
+          <img class="hero__card hero__card--c" src="assets/royal-1.svg" alt="" width="600" height="800" fetchpriority="high">
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="wrap about">
+        <figure class="about__photo reveal"><!-- PHOTO: replace assets/designer-photo.svg --><img src="assets/designer-photo.svg" alt="The invitation designer" width="600" height="750" loading="lazy"></figure>
+        <div class="reveal">
+          <p class="eyebrow">About Me</p>
+          <h2 class="left">A Dream Turned Into Creativity</h2>
+          <!-- EDIT: draft story. Replace with the designer's own words. -->
+          <p>Hello, I'm Haripriya, the founder of Dharneesh Royal Invitation.
+
+What began as a passion for beautiful designs has grown into a creative journey of making life's precious celebrations more memorable.
+
+I started this journey with one simple thought, to turn ordinary invitations into extraordinary memories.
+
+I believe an invitation is more than just an announcement. It's the first glimpse of a beautiful celebration.
+
+Through every design, my goal is to bring elegance, creativity and a personal touch to your special moments.
+
+</p> 
+          <blockquote>Every detail tells a story. Every invitation creates a memory.
+Creating Memories, One Invitation at a Time.</blockquote>
+          <a class="btn btn--maroon" href="#contact" data-wa="Hello! I would like to talk about my wedding invitation.">Say Hello</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--beige" id="portfolio">
+      <div class="wrap">
+        <header class="section__head reveal"><p class="eyebrow">Portfolio</p><h2>Our Works</h2><div class="divider" aria-hidden="true"><span></span></div><p>Tap a design to see it up close.</p></header>
+        <div class="filters" role="group" aria-label="Filter designs">
+        <button type="button" class="filter is-active" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" class="filter" data-filter="traditional" aria-pressed="false">Traditional</button>
+        <button type="button" class="filter" data-filter="royal" aria-pressed="false">Royal</button>
+        <button type="button" class="filter" data-filter="modern" aria-pressed="false">Modern</button>
+        <button type="button" class="filter" data-filter="floral" aria-pressed="false">Floral</button>
+        <button type="button" class="filter" data-filter="digital" aria-pressed="false">Digital</button>
+        </div>
+        <!-- PORTFOLIO: replace assets/*.svg with real designs (.webp or .jpg, 3:4) and update names -->
+        <ul class="gallery">
+        <li class="work reveal" data-category="traditional">
+          <button type="button" class="work__btn" aria-label="Preview Marigold Muhurtham, Traditional design">
+            <span class="work__mat"><img src="assets/traditional-1.svg" alt="Marigold Muhurtham wedding invitation mockup" width="600" height="800" loading="lazy" decoding="async"></span>
+            <span class="work__info"><span class="work__name">Marigold Muhurtham</span><span class="work__cat">Traditional</span></span>
+          </button>
+        </li>
+        <li class="work reveal" data-category="royal">
+          <button type="button" class="work__btn" aria-label="Preview Maroon Darbar, Royal design">
+            <span class="work__mat"><img src="assets/royal-1.svg" alt="Maroon Darbar wedding invitation mockup" width="600" height="800" loading="lazy" decoding="async"></span>
+            <span class="work__info"><span class="work__name">Maroon Darbar</span><span class="work__cat">Royal</span></span>
+          </button>
+        </li>
+        <li class="work reveal" data-category="floral">
+          <button type="button" class="work__btn" aria-label="Preview Blush Garden, Floral design">
+            <span class="work__mat"><img src="assets/floral-1.svg" alt="Blush Garden wedding invitation mockup" width="600" height="800" loading="lazy" decoding="async"></span>
+            <span class="work__info"><span class="work__name">Blush Garden</span><span class="work__cat">Floral</span></span>
+          </button>
+        </li>
+        <li class="work reveal" data-category="digital">
+          <button type="button" class="work__btn" aria-label="Preview Evening Arch E-Invite, Digital design">
+            <span class="work__mat"><img src="assets/digital-1.svg" alt="Evening Arch E-Invite wedding invitation mockup" width="600" height="800" loading="lazy" decoding="async"></span>
+            <span class="work__info"><span class="work__name">Evening Arch E-Invite</span><span class="work__cat">Digital</span></span>
+          </button>
+        </li>
+        <li class="work reveal" data-category="modern">
+          <button type="button" class="work__btn" aria-label="Preview Ivory Sun, Modern design">
+            <span class="work__mat"><img src="assets/modern-1.svg" alt="Ivory Sun wedding invitation mockup" width="600" height="800" loading="lazy" decoding="async"></span>
+            <span class="work__info"><span class="work__name">Ivory Sun</span><span class="work__cat">Modern</span></span>
+          </button>
+        </li>
+        <li class="work reveal" data-category="traditional">
+          <button type="button" class="work__btn" aria-label="Preview Temple Red, Traditional design">
+            <span class="work__mat"><img src="assets/traditional-2.svg" alt="Temple Red wedding invitation mockup" width="600" height="800" loading="lazy" decoding="async"></span>
+            <span class="work__info"><span class="work__name">Temple Red</span><span class="work__cat">Traditional</span></span>
+          </button>
+        </li>
+        <li class="work reveal" data-category="royal">
+          <button type="button" class="work__btn" aria-label="Preview Midnight Palace, Royal design">
+            <span class="work__mat"><img src="assets/royal-2.svg" alt="Midnight Palace wedding invitation mockup" width="600" height="800" loading="lazy" decoding="async"></span>
+            <span class="work__info"><span class="work__name">Midnight Palace</span><span class="work__cat">Royal</span></span>
+          </button>
+        </li>
+        <li class="work reveal" data-category="floral">
+          <button type="button" class="work__btn" aria-label="Preview Emerald Bloom, Floral design">
+            <span class="work__mat"><img src="assets/floral-2.svg" alt="Emerald Bloom wedding invitation mockup" width="600" height="800" loading="lazy" decoding="async"></span>
+            <span class="work__info"><span class="work__name">Emerald Bloom</span><span class="work__cat">Floral</span></span>
+          </button>
+        </li>
+        <li class="work reveal" data-category="modern">
+          <button type="button" class="work__btn" aria-label="Preview Terracotta Arch, Modern design">
+            <span class="work__mat"><img src="assets/modern-2.svg" alt="Terracotta Arch wedding invitation mockup" width="600" height="800" loading="lazy" decoding="async"></span>
+            <span class="work__info"><span class="work__name">Terracotta Arch</span><span class="work__cat">Modern</span></span>
+          </button>
+        </li>
+        <li class="work reveal" data-category="digital">
+          <button type="button" class="work__btn" aria-label="Preview Rose Save the Date, Digital design">
+            <span class="work__mat"><img src="assets/digital-2.svg" alt="Rose Save the Date wedding invitation mockup" width="600" height="800" loading="lazy" decoding="async"></span>
+            <span class="work__info"><span class="work__name">Rose Save the Date</span><span class="work__cat">Digital</span></span>
+          </button>
+        </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="order">
+      <div class="wrap">
+        <header class="section__head reveal"><p class="eyebrow">Simple &amp; Personal</p><h2>How to Order</h2><div class="divider" aria-hidden="true"><span></span></div></header>
+        <ol class="steps">
+        <li class="step reveal"><span class="step__icon"><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="10" width="22" height="30" rx="2"/><path d="M18 8h22v30h-6M19 20c-6-4-8 4 0 9 8-5 6-13 0-9z"/></g></svg></span><p class="step__num">Step 1</p><h3>Choose design </h3><p>Browse our portfolio and select your favorite invitation style.</p></li>
+        <li class="step reveal"><span class="step__icon"><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 10h32v24H22l-9 7v-7H8zM15 18h18M15 25h12"/></g></svg></span><p class="step__num">Step 2</p><h3>Share Your Details</h3><p>Send wedding names, date, venue, and invitation wording.</p></li>
+        <li class="step reveal"><span class="step__icon"><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 40l4-11L31 8l9 9-21 21zM27 12l9 9M26 40h16"/></g></svg></span><p class="step__num">Step 3</p><h3>Design &amp; Preview</h3><p>We customize your invitation and share a preview for approval.</p></li>
+        <li class="step reveal"><span class="step__icon"><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16h36v24H6zM6 16l18 14 18-14M24 12c-8-9-12 1 0 6 12-5 8-15 0-6z"/></g></svg></span><p class="step__num">Step 4</p><h3>Payment  & Final delivery.</h3><p>
+        Get your beautiful personalized wedding invitation ready to share.
+      </p></li>
+        </ol>
+        <br>
+        <br>
+        <header class="section__head reveal"><p class="eyebrow">Design delivery only
+We deliver your invitation design as a PDF, image or website link. Printing is not included: you may share it digitally or print it at a press of your choice.</p>
+         
+          <div class="divider" aria-hidden="true"><span></span></div>
+        </header>
+      </div>
+    </section>
+
+    <section class="section section--champagne" id="why">
+      <div class="wrap">
+        <header class="section__head reveal"><p class="eyebrow">The Royal Promise</p><h2>Why Choose Us</h2><div class="divider" aria-hidden="true"><span></span></div></header>
+        <div class="features">
+        <article class="feature reveal"><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6l5 12 13 1-10 9 3 13-11-7-11 7 3-13-10-9 13-1z"/></g></svg><h3>Personalised for you: </h3><p>
+Your names, photos and story shape every design.
+        </p></article>
+        <article class="feature reveal"><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 36h34M9 36L6 14l11 10 7-15 7 15 11-10-3 22z"/></g></svg><h3>Tradition with elegance:</h3><p>
+        Our designs honour your customs with a graceful, modern touch.
+      </p></article>
+        <article class="feature reveal"><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="21" cy="21" r="13"/><path d="M31 31l11 11M16 21l4 4 7-8"/></g></svg><h3>
+        Image, PDF or website: 
+      </h3><p>
+        Choose the format that suits your celebration.
+
+      </p></article>
+        <article class="feature reveal"><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8h16l18 18-16 16L8 24zM16 16h.1"/></g></svg><h3>
+          
+          Easy to share
+        </h3><p>Send your invitation to family and friends in a few taps.</p></article>
+        <article class="feature reveal"><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="26" r="16"/><path d="M24 17v10l7 4M19 5h10"/></g></svg><h3>Quick Delivery</h3><p>A delivery date agreed up front, so your invites go out on time.</p></article>
+        <article class="feature reveal"><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M24 41S6 31 6 18a9 9 0 0118-3 9 9 0 0118 3c0 13-18 23-18 23z"/></g></svg><h3>Direct attention</h3><p>
+        You speak with the designer, from the first idea to the final invitation.
+      </p></article>
+        </div>
+      </div>
+    </section>
+
+
+
+
+<section class="section section--maroon" id="services">
+      <div class="wrap">
+        <header class="section__head reveal">
+          <p class="eyebrow">Our Offerings</p>
+          <h2>What We Design</h2>
+          <div class="divider" aria-hidden="true"><span></span></div>
+          <p>Thoughtfully crafted digital &amp; print-ready invitations for every cherished milestone.</p>
+        </header>
+
+        <div class="services">
+          <article class="service-card reveal">
+            <span class="service-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="19" cy="24" r="9"/><circle cx="29" cy="24" r="9"/></g></svg>
+            </span>
+            <h3>Wedding Invitations</h3>
+            <p>Traditional, royal, floral &amp; modern designs tailored to your wedding story.</p>
+          </article>
+
+          <article class="service-card reveal">
+            <span class="service-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 38S9 28 9 18a8 8 0 0 1 15-3.5A8 8 0 0 1 39 18c0 10-15 20-15 20z"/></g></svg>
+            </span>
+            <h3>Engagement Invitations</h3>
+            <p>Graceful save-the-dates and engagement cards to announce your new beginning.</p>
+          </article>
+
+          <article class="service-card reveal">
+            <span class="service-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 10l3.5 8.5L36 22l-8.5 3.5L24 34l-3.5-8.5L12 22l8.5-3.5z"/><circle cx="35" cy="13" r="1.5"/><circle cx="13" cy="35" r="1.5"/></g></svg>
+            </span>
+            <h3>Baby Shower Invitations</h3>
+            <p>Warm, soft-toned themes celebrating the arrival of your little one.</p>
+          </article>
+
+          <article class="service-card reveal">
+            <span class="service-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 8c5 6 8 11 8 16a8 8 0 0 1-16 0c0-5 3-10 8-16z"/><path d="M10 26c4 0 8 4 14 12 6-8 10-12 14-12"/></g></svg>
+            </span>
+            <h3>Puberty Ceremony</h3>
+            <p>Rich, cultural designs honouring family traditions with a refined finish.</p>
+          </article>
+
+          <article class="service-card reveal">
+            <span class="service-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 22L24 9l16 13"/><path d="M13 20v18h22V20"/><path d="M20 38v-9h8v9"/></g></svg>
+            </span>
+            <h3>Housewarming Invitations</h3>
+            <p>Welcoming designs for Grihapravesam &amp; new home celebrations.</p>
+          </article>
+
+          <article class="service-card service-card--featured reveal">
+            <span class="service-card__tag">Interactive</span>
+            <span class="service-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="10" width="34" height="28" rx="3"/><path d="M7 17h34"/><circle cx="12" cy="13.5" r="0.8"/><circle cx="16" cy="13.5" r="0.8"/><path d="M17 27l5-5 4 4 6-6"/></g></svg>
+            </span>
+            <h3>Invitation Websites</h3>
+            <p>Shareable mini-websites with maps, event schedules, countdowns &amp; photos.</p>
+          </article>
+        </div>
+
+        <p class="services__note reveal">Invitations for every celebration &mdash; custom designed in PDF, image, or interactive web link.</p>
+      </div>
+    </section>
+
+
+<section class="section section--beige" id="pricing">
+      <div class="wrap">
+        <header class="section__head reveal">
+          <p class="eyebrow">Transparent Pricing</p>
+          <h2>Price</h2>
+          <div class="divider" aria-hidden="true"><span></span></div>
+        </header>
+
+        <div class="pricing">
+          <article class="price-card reveal">
+            <h3>&#10024; Simple Design</h3>
+            <p class="price-card__amount">&#8377;124</p>
+            <p class="price-card__note">Last 10 Slots mattum dhaan</p>
+            <p class="price-card__after">Adhukapram <strong>&#8377;177 Fixed</strong></p>
+            <a class="btn btn--maroon" href="#contact" data-wa="Hello! I would like to order the Simple Design (₹124).">Order Simple Design</a>
+          </article>
+
+          <article class="price-card price-card--royal reveal">
+            <p class="price-card__badge">Popular</p>
+            <h3>&#128081; Royal Premium Design</h3>
+            <p class="price-card__amount">&#8377;399 <span>Fixed</span></p>
+            <p class="price-card__note">Custom royal styling crafted exclusively for your celebration</p>
+            <a class="btn btn--gold" href="#contact" data-wa="Hello! I would like to order the Royal Premium Design (₹399).">Order Royal Design</a>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="section brandshow" aria-label="Our brand">
+      <div class="wrap"><div class="seal reveal"><img src="assets/logo.svg" alt="Dharneesh Royal Invitation logo" width="180" height="180" loading="lazy"><h2>Dharneesh Royal Invitation</h2><div class="divider" aria-hidden="true"><span></span></div><p>
+      Every Occasion, Beautifully Invited.
+    </p></div></div>
+    </section>
+
+    <section class="section section--beige" id="contact">
+      <div class="wrap">
+        <header class="section__head reveal"><p class="eyebrow">Contact &amp; Order</p><h2>Let&#8217;s Create Your Dream Wedding Invitation</h2><div class="divider" aria-hidden="true"><span></span></div><p>Send your names, wedding date and favourite style. We will take it from there.</p></header>
+        <div class="actions actions--center reveal"><a class="btn btn--wa" href="#contact" data-wa="Hello! I would like to order a wedding invitation.\nBride and groom names:\nWedding date:\nVenue:\nStyle I like:">WhatsApp Order Now</a><a class="btn btn--line" href="#contact" data-wa="Hello! I have a question about your wedding invitations.">WhatsApp Inquiry</a></div>
+        <dl class="contacts reveal">
+          <div><dt>WhatsApp</dt><dd id="phoneText">Number to be added</dd></div>
+          <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/dharneesh_royal_invitation/" target="_blank" rel="noopener">@dharneesh_royal_invitation</a></dd></div>
+          <div><dt>Email</dt><dd id="emailText">Email to be added</dd></div>
+          <div><dt>Location</dt><dd id="placeText">Location to be added</dd></div>
+        </dl>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer"><p class="footer__name">Dharneesh Royal Invitation</p><p><a href="https://www.instagram.com/dharneesh_royal_invitation/" target="_blank" rel="noopener">Instagram</a></p><p>&copy; <span id="year">2026</span> All rights reserved.</p></footer>
+
+  <a class="btn fab" href="#contact" data-wa="Hello! I have a question about your wedding invitations.">WhatsApp</a>
+
+  <dialog class="lightbox" id="lightbox" aria-labelledby="lbTitle">
+    <button type="button" class="lightbox__close" aria-label="Close preview">&times;</button>
+    <button type="button" class="lightbox__nav lightbox__nav--prev" aria-label="Previous design">&#8249;</button>
+    <figure><img id="lbImg" src="assets/royal-1.svg" alt=""><figcaption><span id="lbTitle"></span><a class="btn btn--gold" id="lbOrder" href="#contact">Order this design</a></figcaption></figure>
+    <button type="button" class="lightbox__nav lightbox__nav--next" aria-label="Next design">&#8250;</button>
+  </dialog>
+  <p class="toast" role="status" id="toast"></p>
+  <script src="js/script.js" defer></script>
+</body>
+</html>
