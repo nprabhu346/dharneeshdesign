@@ -2,7 +2,7 @@
 
 /* ===== EDIT YOUR DETAILS HERE ===== */
 const CONFIG = {
-  whatsapp: '',   // country code + number, digits only, e.g. 91XXXXXXXXXX
+  whatsapp: '917373317718',   // country code + number, digits only, e.g. 91XXXXXXXXXX
   email: '',
   location: ''
 };
